@@ -116,7 +116,7 @@ footer{margin-top:64px;background:var(--red);color:#fff;padding-block:28px}
   <dt>Tài nguyên gửi nhiều hơn số đã gõ</dt><dd>Mỗi nhóm bot gửi đủ số bạn gõ. Hai nhóm cùng nghe lệnh thì bạn nhận gấp đôi.</dd>
   <dt>Bot không vào rally</dt><dd>Xem thư trong game: bot báo khi bệnh xá còn lính hoặc trong thành không đủ lính. Bot ở vương quốc khác với rally thì không vào.</dd>
   <dt>Người thêm bằng lệnh su không ra lệnh được nữa</dt><dd>Quyền này chỉ giữ tới khi bot khởi động lại. Muốn lâu dài thì điền tên vào ô Tên admin trong cài đặt trên web.</dd>
-  <dt>Chữa lính, săn quái, hồi sinh thủ lĩnh</dt><dd>Những việc này không có lệnh. Bot tự săn quái khi đầy năng lượng. Tự chữa lính và tự hồi sinh thủ lĩnh thì bật trong cài đặt trên web.</dd>
+  <dt>Săn quái, hồi sinh thủ lĩnh</dt><dd>Hai việc này không có lệnh. Bot tự săn quái khi đầy năng lượng. Tự hồi sinh thủ lĩnh thì bật trong cài đặt trên web.</dd>
  </dl>
 </section>
 </main>
@@ -153,6 +153,7 @@ const G=[
  {t:"Mua cuộn di trú",s:"buymigrate [số]",d:"Không ghi số là mua 1, tối đa 20 mỗi lần.",w:"Tốn tiền trong game của acc",e:[["buymigrate 3","Mỗi bot mua 3 cuộn"]]},
  {t:"Báo tọa độ",s:"pos",d:"Bot ghi vương quốc và tọa độ của mình lên chat bang.",m:"Thành viên gõ được",e:[["pos","Hỏi các bot đang ở đâu"]]}]],
 ["chamsoc","Chăm sóc acc",[
+ {t:"Bật tắt tự chữa lính",s:"heal on | off",d:"Chỉ giữ tới khi bot khởi động lại. Muốn giữ lâu dài thì chỉnh trong cài đặt trên web. Khi bật, bot tự chữa hết lính bị thương, thiếu tài nguyên thì mở túi, vẫn thiếu thì gửi thư cho admin.",m:"Thành viên gõ được",e:[["heal on","Bật"],["heal off","Tắt"]]},
  {t:"Bật tắt thu mỏ",s:"setgather on [cấp mỏ] | off",d:"Bot tự gửi quân đi mỏ đúng cấp đó, cấp 1 đến 5, không ghi thì là cấp 3. Bot nhớ luôn vào cài đặt của acc. Tắt thì quân đang ở mỏ thu xong tự về.",e:[["setgather on","Bật, đi mỏ cấp 3"],["setgather on 5","Bật, đi mỏ cấp 5"],["setgather off","Tắt"]]},
  {t:"Đổi quà",s:"exchange",d:"Giữ nhiệm vụ cổ vật, xóa nhiệm vụ khác, đủ 300 xu thì đổi quà.",w:"Xóa nhiệm vụ và dùng xu của acc",m:"Thành viên gõ được",e:[["exchange","Bắt đầu"],["exchange stop","Dừng"]]},
  {t:"Cải tạo để bang bấm giúp",s:"buildspam [số lượt]",d:"Bot cải tạo rồi hủy một ô tài nguyên để cả bang bấm giúp kiếm xu. Không ghi số là 10 lượt, tối đa 200.",m:"Thành viên gõ được, trừ khi cài đặt đã đổi",e:[["buildspam 20","Chạy 20 lượt"],["stopbuildspam","Dừng"]]},
