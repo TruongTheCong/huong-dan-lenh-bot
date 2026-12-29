@@ -46,9 +46,7 @@ nav .w{padding-block:10px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 section{padding-block:clamp(32px,4.5vw,56px) 0}
 section>p{color:var(--soft);margin-top:8px;max-width:44em}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:24px}
-.three p,dl dd{color:var(--soft)}
-.three h3{margin-bottom:6px}
+dl dd{color:var(--soft)}
 article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 36px;padding-block:22px;border-top:1px solid var(--line)}
 .list{margin-top:22px;border-bottom:1px solid var(--line)}
 article p{color:var(--soft);margin-top:6px}
@@ -67,8 +65,8 @@ dd{margin:4px 0 16px;max-width:46em}
 [hidden]{display:none!important}
 footer{margin-top:64px;background:var(--red);color:#fff;padding-block:28px}
 @media(max-width:800px){
- header .w,article,.three{grid-template-columns:minmax(0,1fr)}
- .three{gap:20px}.pre span{display:none}}
+ header .w,article{grid-template-columns:minmax(0,1fr)}
+ .pre span{display:none}}
 </style>
 </head>
 <body>
@@ -95,17 +93,6 @@ footer{margin-top:64px;background:var(--red);color:#fff;padding-block:28px}
 </div></nav>
 
 <main class="w">
-<section id="batdau">
- <h2>Trước khi gõ lệnh</h2>
- <div class="three">
-  <div><h3>Gõ ở đâu</h3><p><b>Chat bang:</b> mọi bot trong bang đều nghe. <b>Thư:</b> viết lệnh ở đầu nội dung thư, chỉ bot nhận thư làm. Bot phải đang chạy lúc thư tới, thư cũ bị bỏ qua. Trang "Ra lệnh" trên web cũng có gần đủ các lệnh này.</p></div>
-  <div><h3>Ai được gõ</h3><p>Phần lớn lệnh chỉ dành cho người có tên ở ô <b>Tên admin</b> trong cài đặt. Lệnh nào thành viên trong bang cũng gõ được thì có ghi rõ bên dưới. Nếu tắt <b>Chỉ admin được chạy lệnh</b> thì cả bang gõ được, trừ những lệnh ghi "Chỉ admin gõ được".</p></div>
-  <div><h3>Ký tự đầu lệnh</h3><p>Mặc định là <code>$</code>, mỗi nhóm bot có thể đặt khác nhau. Nhập ký tự của nhóm vào ô ở thanh trên, mọi ví dụ trong trang sẽ đổi theo.</p></div>
-  <div><h3>Viết số</h3><p>Tài nguyên ghi gọn được: <code>500k</code> là 500 nghìn, <code>20m</code> là 20 triệu, <code>1b</code> là 1 tỷ. Mỗi loại tối đa 4,29 tỷ một lệnh. Số lính thì ghi đủ số.</p></div>
-  <div><h3>Viết tên có dấu cách</h3><p>Thay dấu cách bằng gạch dưới: <code>Ten Nhan Vat</code> viết thành <code>Ten_Nhan_Vat</code>. Riêng <code data-c="su"></code>, <code data-c="joinguild"></code> và <code data-c="findguild"></code> thì giữ nguyên dấu cách.</p></div>
-  <div><h3>Viết loại lính</h3><p><code>inf</code> bộ, <code>rng</code> cung, <code>cav</code> kỵ, <code>sie</code> máy bắn đá, kèm cấp lính. Ví dụ <code>cav4 500</code> là 500 kỵ cấp 4.</p></div>
- </div>
-</section>
 <div id="cmds"></div>
 <p id="none" hidden>Không có lệnh nào khớp. Thử một từ ngắn hơn.</p>
 <section id="loi">
@@ -130,11 +117,9 @@ const G=[
  {t:"Gửi cả 5 loại",s:"rss <lúa> <đá> <gỗ> <quặng> <vàng> [tên]",d:"Loại nào không cần thì ghi 0. Các bot cùng nhóm chia nhau, thiếu thì tự mở túi. Người nhận được đủ số đã ghi, thuế bot tự chịu. Lúa gửi cuối cùng. Không ghi tên là gửi cho chính bạn. Chỉ admin gõ được.",e:[["rss 20m 0 20m 0 5m","20m lúa, 20m gỗ, 5m vàng cho bạn"],["rss 10m 10m 0 0 0 Ten_Nguoi","10m lúa và 10m đá cho người khác"]]},
  {t:"Gửi một loại",s:"food | stone | wood | ore | gold <số> [tên]",d:"Lúa, đá, gỗ, quặng, vàng. Đang gửi cho người này mà có lệnh mới thì bot xếp hàng, tối đa 8 lệnh chờ. Một lệnh rss nhiều loại vẫn là một lượt. Chỉ admin gõ được.",e:[["food 50m","50m lúa cho bạn"],["gold 5m Ten_Nguoi","5m vàng cho người khác"]]},
  {t:"Dừng gửi",s:"abort [tên]",d:"Dừng lượt đang gửi và xóa các lượt đang chờ. Quân đã đi vẫn đi tiếp. Admin dừng được tất cả, người khác chỉ dừng được phần của mình.",m:"Thành viên dừng được phần của mình",e:[["abort","Admin: dừng hết. Thành viên: dừng phần của mình"],["abort Ten_Nguoi","Chỉ dừng phần gửi cho người này (chỉ admin)"]]},
- {t:"Báo kho, báo túi lên chat bang",s:"adminbal chat | adminbag chat",d:"Mỗi bot nhắn số tài nguyên của mình lên chat bang, cả bang đều thấy. Chỉ admin gõ được.",e:[["adminbal chat","Số trong kho"],["adminbag chat","Số trong túi"]]},
- {t:"Tặng kẹo sự kiện",s:"gift [số | all] [tên]",d:"Dùng khi có sự kiện tặng kẹo. Không ghi số là tặng hết. Mỗi bot chờ vài giây ngẫu nhiên rồi mới tặng.",w:"Kẹo đã tặng không lấy lại được",m:"Thành viên gõ được khi xin cho chính mình",e:[["gift 2 Ten_Nguoi","Mỗi bot tặng 2 kẹo cho người khác (chỉ admin)"],["gift all","Mỗi bot tặng hết kẹo cho bạn"]]}]],
+ {t:"Báo kho, báo túi lên chat bang",s:"adminbal chat | adminbag chat",d:"Mỗi bot nhắn số tài nguyên của mình lên chat bang, cả bang đều thấy. Chỉ admin gõ được.",e:[["adminbal chat","Số trong kho"],["adminbag chat","Số trong túi"]]}]],
 ["rally","Đánh và rally",[
  {t:"Vào rally theo tỷ lệ",s:"joinrally [chủ rally] <bộ> <cung> <kỵ> <% T5> <số nghìn lính>",d:"Phần còn lại sau T5 là T4. Bệnh xá phải trống và trong thành phải đủ lính, nếu không bot sẽ gửi thư báo và không đi. Bot ở vương quốc khác với rally thì bỏ qua.",e:[["joinrally 5 6 9 60 200","Rally của bạn: 200.000 lính, bộ cung kỵ theo tỷ lệ 5:6:9, 60% là T5"],["joinrally Chu_Rally 7 11 2 100 150","Rally của người khác: 150.000 lính, toàn T5"]]},
- {t:"Vào rally với số lính cụ thể",s:"joinrally [chủ rally] <lính> <số> [<lính> <số> …]",d:"Bộ, cung, kỵ cấp 1 đến 5, máy bắn đá cấp 1 đến 4.",e:[["joinrally Chu_Rally inf5 50000 cav4 20000","50.000 bộ T5 và 20.000 kỵ T4"]]},
  {t:"Tăng tốc quân tới rally",s:"speedup <chủ rally>",d:"Bot tăng tốc quân của mình rồi giúp người khác trong rally cho kịp giờ. Bot có dưới 20 vật phẩm tăng tốc hành quân thì không tham gia. Mỗi bot dùng tối đa 20 cái một lần.",w:"Tốn vật phẩm tăng tốc",e:[["speedup Chu_Rally","Bắt đầu"],["speedup stop","Dừng"]]},
  {t:"Dùng 1 thảm cho rally",s:"go 1 [chủ rally]",d:"Một bot dùng 1 Thảm Thần I (25%) để rally tới mục tiêu nhanh hơn. Bot không ở trong rally cũng dùng được, miễn là cùng vương quốc. Gõ trước khi rally xuất phát thì bot chờ, rally vừa đi là dùng. Không ghi tên là rally của bạn. Chỉ admin gõ được.",w:"Tốn 1 thảm",e:[["go 1","Rally của bạn"],["go 1 Chu_Rally","Rally của người khác"],["go stop","Dừng"]]},
  {t:"Dùng thảm tới khi rally còn 2 giây",s:"go [chủ rally]",d:"Các bot cùng nhóm chia nhau dùng số thảm vừa đủ, loại mạnh dùng trước. Mỗi nhóm chia riêng. Gõ trước khi rally xuất phát thì bot chờ. Không ghi tên là rally của bạn. Chỉ admin gõ được.",w:"Tốn nhiều thảm, rally 2 phút cần khoảng 15 thảm loại 25%",e:[["go","Rally của bạn"],["go Chu_Rally","Rally của người khác"],["go stop","Dừng"]]},
@@ -155,9 +140,7 @@ const G=[
 ["chamsoc","Chăm sóc acc",[
  {t:"Bật tắt tự chữa lính",s:"heal on | off",d:"Chỉ giữ tới khi bot khởi động lại. Muốn giữ lâu dài thì chỉnh trong cài đặt trên web. Khi bật, bot tự chữa hết lính bị thương, thiếu tài nguyên thì mở túi, vẫn thiếu thì gửi thư cho admin.",m:"Thành viên gõ được",e:[["heal on","Bật"],["heal off","Tắt"]]},
  {t:"Bật tắt thu mỏ",s:"setgather on [cấp mỏ] | off",d:"Bot tự gửi quân đi mỏ đúng cấp đó, cấp 1 đến 5, không ghi thì là cấp 3. Bot nhớ luôn vào cài đặt của acc. Tắt thì quân đang ở mỏ thu xong tự về.",e:[["setgather on","Bật, đi mỏ cấp 3"],["setgather on 5","Bật, đi mỏ cấp 5"],["setgather off","Tắt"]]},
- {t:"Đổi quà",s:"exchange",d:"Giữ nhiệm vụ cổ vật, xóa nhiệm vụ khác, đủ 300 xu thì đổi quà.",w:"Xóa nhiệm vụ và dùng xu của acc",m:"Thành viên gõ được",e:[["exchange","Bắt đầu"],["exchange stop","Dừng"]]},
- {t:"Cải tạo để bang bấm giúp",s:"buildspam [số lượt]",d:"Bot cải tạo rồi hủy một ô tài nguyên để cả bang bấm giúp kiếm xu. Không ghi số là 10 lượt, tối đa 200.",m:"Thành viên gõ được, trừ khi cài đặt đã đổi",e:[["buildspam 20","Chạy 20 lượt"],["stopbuildspam","Dừng"]]},
- {t:"Nâng ruộng",s:"upfarm <cấp>",d:"Nâng một ruộng lúa lên tới cấp này, cấp 1 đến 25.",w:"Tốn gem để xong ngay từng cấp",e:[["upfarm 10","Nâng tới cấp 10"],["stopupfarm","Dừng"]]}]],
+ {t:"Cải tạo để bang bấm giúp",s:"buildspam [số lượt]",d:"Bot cải tạo rồi hủy một ô tài nguyên để cả bang bấm giúp kiếm xu. Không ghi số là 10 lượt, tối đa 200.",m:"Thành viên gõ được, trừ khi cài đặt đã đổi",e:[["buildspam 20","Chạy 20 lượt"],["stopbuildspam","Dừng"]]}]],
 ["bang","Bang và quyền",[
  {t:"Vào bang",s:"joinguild <tên viết tắt hoặc ID bang>",d:"Tên viết tắt phải đúng cả chữ hoa, chữ thường. Bot tìm thấy bang mới rồi mới rời bang cũ. Bang cần duyệt thì phải có người duyệt.",w:"Bot rời bang đang ở",e:[["joinguild 12345","Vào theo ID"],["joinguild ABC","Vào theo tên viết tắt"]]},
  {t:"Tìm bang",s:"findguild <tên>",d:"Kết quả hiện ở nhật ký của bot trên web.",e:[["findguild ABC","Xem ID và tên đúng của bang"]]},
@@ -165,7 +148,7 @@ const G=[
  {t:"Thêm admin tạm thời",s:"su <tên người chơi>",d:"Người này ra lệnh được tới khi bot khởi động lại. Gõ đúng tên trong game, giữ nguyên dấu cách. Chỉ admin gõ được.",w:"Người đó dùng được mọi lệnh",e:[["su Ten Ban Be","Thêm một admin"]]},
  {t:"Tác giả",s:"author",d:"Bot đăng dòng ghi tác giả lên chat bang.",m:"Thành viên gõ được",e:[["author","Xem tác giả"]]}]]];
 const $=i=>document.getElementById(i),h=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-$("links").innerHTML='<a href="#batdau">Trước khi gõ</a>'+G.map(g=>`<a href="#${g[0]}">${g[1]}</a>`).join("")+'<a href="#loi">Khi bot không làm theo</a>';
+$("links").innerHTML=G.map(g=>`<a href="#${g[0]}">${g[1]}</a>`).join("")+'<a href="#loi">Khi bot không làm theo</a>';
 $("cmds").innerHTML=G.map(([id,n,L])=>`<section id="${id}"><h2>${n}</h2><div class="list">${L.map(c=>`<article><div><h3>${c.t}</h3><code class="syn" data-c="${h(c.s)}"></code><p>${c.d}</p>${c.m?`<span class="all">${c.m}</span>`:""}${c.w?`<span class="cost">${c.w}</span>`:""}</div><div>${c.e.map(e=>`<div class="ex"><code data-c="${h(e[0])}"></code><button type="button" aria-label="Chép lệnh ${h(e[0])}">Chép</button><span>${e[1]}</span></div>`).join("")}</div></article>`).join("")}</div></section>`).join("");
 const pre=()=>$("p").value.trim()||"$";
 const paint=()=>document.querySelectorAll("[data-c]").forEach(e=>{const c=e.dataset.c;
@@ -176,7 +159,7 @@ const index=()=>arts.forEach(x=>x[1]=plain(x[0].textContent));
 const find=()=>{const w=plain($("q").value).split(/\s+/).filter(Boolean);let n=0;
  arts.forEach(([a,t])=>{const y=w.every(k=>t.includes(k));a.hidden=!y;n+=y});
  document.querySelectorAll("#cmds section").forEach(s=>s.hidden=!s.querySelector("article:not([hidden])"));
- $("batdau").hidden=$("loi").hidden=w.length>0;$("none").hidden=n>0};
+ $("loi").hidden=w.length>0;$("none").hidden=n>0};
 $("p").oninput=()=>{paint();index();find();try{localStorage.setItem("prefix",pre())}catch{}};
 $("p").onfocus=e=>e.target.select();
 $("q").oninput=()=>{find();if(scrollY>$("cmds").offsetTop)scrollTo(0,$("cmds").offsetTop-120)};
